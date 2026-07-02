@@ -28,13 +28,15 @@ export default function BotaoLogin(props){
 
     return(
         <div className="botao-login-container">
-            <button className="botao-login" onClick={alterarVisibilidade}>    
-                <img src="" />
+            <div>
+                <button className="botao-login" onClick={alterarVisibilidade}>  
+                </button>
+                <img src={null} />
                 <div className={(visivel ? "inputs visivel" : "inputs")}>
                     <div className="triangle"></div>
                     <div>
                         <div className="form-section">
-                            <span>Nome de usuário</span>
+                            <span>Nome  usuário</span>
                             <input type="text" value={login} onChange={(e)=>setLogin(e.value)}></input>
                         </div>
                         <div className="form-section">
@@ -45,7 +47,8 @@ export default function BotaoLogin(props){
                         <span>{status}</span>
                     </div>
                 </div>
-            </button>
+
+            </div>
         </div>
         
     )

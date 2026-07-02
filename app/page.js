@@ -57,6 +57,7 @@ export default function Home() {
     // Define um intervalo, executa e apaga ele a cada segundo
     const interval = setInterval(() => {
             atualizarHorário()
+            console.log("segundo")
         }, 1000);
     return () => clearInterval(interval); 
   }, [tempo]);

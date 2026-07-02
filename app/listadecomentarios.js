@@ -12,7 +12,7 @@ export default function ListaDeComentarios(props){
             {comentarios.map(({id,pessoa,foto, comentario})=>{
                             return(
                                 <div key={id} className="comentario">
-                                    <img src="./"/>
+                                    <img src={null}/>
                                     <div>
                                         <p>{pessoa}</p>
                                         <p>{comentario}</p>
