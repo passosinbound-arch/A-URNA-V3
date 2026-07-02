@@ -3,6 +3,8 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 
+// Componentes
+
 import Caixa from "./caixa"; 
 import Bg from "./bg"; 
 import BotaoEscrever from "./botaoescrever"; 
@@ -10,31 +12,37 @@ import ParteInferior from './parteinferior'
 import BotaoLogin from './botaologin'
 
 
+// Hooks
 import { useState, useEffect } from "react";
 
+
+// Auxiliares
+import { GetStateData } from "./Auxiliares/GetStateData";
+
+// Ações (Server Side)
+import { getComentarios, getColetadas, getFiltradas } from "./Db";
+
 export default function Home() {
-  let now = new Date();
-  let time = `${12 - now.getHours()}:${60 - now.getMinutes()}:${60 - now.getSeconds()}`
-  let dataHoje = now.getDate() + "/" + (now.getMonth() + 1) + "/" +now.getFullYear()
-  const [data,setData] = useState(dataHoje) // String no formato DD/MM/Y
-  const [editando,setEditando] = useState(false)
 
-  const [coletadas,setColetadas] = useState(10)
-  const [filtradas,setFiltradas] = useState(1)
-  const [texto,setTexto] = useState("Textinho placeholder, sem estado")
-  const [remetente,setRemetente] = useState("Anônimo")
+  const {time, dataHoje} = GetStateData() 
 
-  const [comentarios,setComentarios] = useState([
-    {
-    id : 1,  
-    pessoa : "Pessoa Placeholder",
-    foto : null,
-    comentario : "Comentario placeholder"}
-  ])
 
+  // Estados
   const [tema,setTema] = useState("Tema Default")
   const [fase,setFase] = useState(now.getHours() < 12 ? "deposito" : "comentario")
   const [tempo,setTempo] = useState(time)
+  const [data,setData] = useState(dataHoje) // String no formato DD/MM/Y
+  const [editando,setEditando] = useState(false)
+
+  // Estados Db
+  const [coletadas,setColetadas] = useState(getColetadas())
+  const [filtradas,setFiltradas] = useState(getFiltradas())
+  const [comentarios,setComentarios] = useState(getComentarios())
+  
+  const [texto,setTexto] = useState("Textinho placeholder, sem estado")  
+  const [remetente,setRemetente] = useState("Anônimo")
+
+  // Funções para os estados
 
   function atualizarHorário(){
     if(now.getHours() < 12){
@@ -53,6 +61,8 @@ export default function Home() {
     setEditando(!editando)
   }
 
+  // UseEffect
+
   useEffect(() => {
     // Define um intervalo, executa e apaga ele a cada segundo
     const interval = setInterval(() => {
@@ -61,6 +71,8 @@ export default function Home() {
         }, 1000);
     return () => clearInterval(interval); 
   }, [tempo]);
+
+  // Retorno
 
   return (
     
@@ -76,7 +88,8 @@ export default function Home() {
           Nosso calendário fica aqui.
         </div>
         <div className={styles.middle}>
-          <Caixa fase={fase} tempo={tempo} texto={texto} remetente={remetente} className={styles.box} editando={editando} />
+          <Caixa fase={fase} tempo={tempo} texto={texto} remetente={remetente} className={styles.box}
+           editando={editando} coletadas={coletadas} filtradas={filtradas} />
           <ParteInferior comentarios = {comentarios} editando={editando}/>
         </div>
       </main>

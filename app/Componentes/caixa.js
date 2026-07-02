@@ -11,7 +11,11 @@ export default function Caixa(props){
     if(fase == "deposito"){
         const tempo = props.tempo 
         return(
-            <div className={classe}>Faltam {tempo} para finalizar a fase de depósito de cédulas</div>
+            <div className={classe}>
+                Faltam {tempo} para finalizar a fase de depósito de cédulas
+                {depositados}
+                {filtrados}
+            </div>
         )
     }else{
         // Fase de comentar...
